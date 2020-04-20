@@ -36,3 +36,5 @@ This isn't always desirable, so it's optional. You can also check if there is a 
 
 ## invoker
 This is the class where the invoker for your event exists.
+
+continue: [Invokers](https://github.com/Devan-Kerman/NanoEvents/wiki/Invokers)
