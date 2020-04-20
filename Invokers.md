@@ -36,4 +36,16 @@ public static int sumEvent(int i) {
    return i;
 }
 ```
+NanoEvents will handle all the transformations from here, in your code, you can directly invoke sumEvent and at runtime, NanoEvents will transform it for you.
 
+### Further Optimization
+You may have noticed that when there is only one listener for the sumEvent, that the resulting code has extra operations and could be optimized further. This is where SingleInvoker comes in.
+```java
+@SingleInvoker("modid:event")
+private static int singleSumEvent(int i) {
+   return singleSumEvent(i) + i;
+}
+```
+I would suggest you make SingleInvokers private, and it's required that SingleInvokers exist in the same class as the regular invoker. At runtime, if there is only one listener for an event, the bytecode from the single invoker is copy pasted (overriding the invoker bytecode) and all shallow recursive calls are replaced with a listener call. You're not
+meant to call the single invoker, you still call the invoker like normal, NanoEvents will handle the copying of bytecode
+for you. Unlike invokers, there is no Logic#start or Logic#end
