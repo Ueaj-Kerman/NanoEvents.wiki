@@ -49,3 +49,26 @@ private static int singleSumEvent(int i) {
 I would suggest you make SingleInvokers private, and it's required that SingleInvokers exist in the same class as the regular invoker. At runtime, if there is only one listener for an event, the bytecode from the single invoker is copy pasted (overriding the invoker bytecode) and all shallow recursive calls are replaced with a listener call. You're not
 meant to call the single invoker, you still call the invoker like normal, NanoEvents will handle the copying of bytecode
 for you. Unlike invokers, there is no Logic#start or Logic#end
+
+Sometimes, you want to pass parameters to invokers, but u don't want to pass them to your listeners. This is where ListenerInvoker comes in, similarly to SingleInvoker, none of the bytecode is copied, and I suggest you make it private.
+The listener invoker takes the place of the normal recursive call to the invoker.
+
+This is an example of a cancellable event, but can optionally force call all listeners even if the event
+has been cancelled.
+```java
+@ListenerInvoker("modid:event")
+public static native /*u can use native, or a dummy method body*/ boolean listenerInvoker(int x);
+
+@Invoker("modid:event")
+public static boolean invoker(int x, boolean forceInvoke /*we want to hide this parameter from listeners*/) {
+   boolean cancelled = false;
+   Logic.start();
+   if(listenerInvoker(x)) {
+      if(forceInvoke) cancelled = true;
+      else return true;
+   }
+   Logic.end();
+   return cancelled;
+}
+```
+Instead of looking for recursive calls, NanoEvents will instead look for calls to `listenerInvoker`
