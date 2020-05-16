@@ -50,6 +50,7 @@ I would suggest you make SingleInvokers private, and it's required that SingleIn
 meant to call the single invoker, you still call the invoker like normal, NanoEvents will handle the copying of bytecode
 for you. Unlike invokers, there is no Logic#start or Logic#end
 
+# Listener Invokers
 Sometimes, you want to pass parameters to invokers, but u don't want to pass them to your listeners. This is where ListenerInvoker comes in, similarly to SingleInvoker, none of the bytecode is copied, and I suggest you make it private.
 The listener invoker takes the place of the normal recursive call to the invoker.
 
