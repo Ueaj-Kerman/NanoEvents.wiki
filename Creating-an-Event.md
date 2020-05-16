@@ -5,8 +5,12 @@ space is removed inside the brackets.
 
 ```properties
 mymod:myevent {
+   # the package where the mixins for your event lies, optional
    classes = net.mymod.mixin.myevent.*
+   # the class in which the invoker lies
    invoker = net.mymod.invokers.MyEventInvoker
+   # true by default, this states that if there are no listeners registered, the event can safely be ignored, disabling the mixins for the class
+   noOp = false
 }
 ```
 
