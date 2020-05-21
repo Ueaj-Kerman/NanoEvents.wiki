@@ -17,7 +17,7 @@ And in listener.properties
 ```properties
 ; MySumListener is the class that has the listener in it, the part after the # is the method name
 ; the signatures are automatically matched.
-net.mymod.listeners.MySumListener#listen = "mymod:event"
+net.mymod.listeners.MySumListener#listen = mymod:event
 ```
 We'll be continuing on the event example here
 MySumListener.java
