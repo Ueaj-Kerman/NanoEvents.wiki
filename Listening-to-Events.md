@@ -7,17 +7,19 @@ Listening is much simpler than making events, Listeners are declared in a proper
   }, // example
   "custom": {
     ...
-    "nano:lst": "listener.properties" // this can be an array as well
+    "nano:lst": "listener.ini" // this can be an array as well
     ...
   }
   ...
 }
 ```
-And in listener.properties
+And in listener.ini
 ```properties
 ; MySumListener is the class that has the listener in it, the part after the # is the method name
 ; the signatures are automatically matched.
-net.mymod.listeners.MySumListener::listen = mymod:event
+; the default event applicator takes 1 parameter `listeners`, so that's what we're using here
+[mymod:event]
+listeners=net.mymod.listeners.MySumListener::listen
 ```
 We'll be continuing on the event example here
 MySumListener.java
