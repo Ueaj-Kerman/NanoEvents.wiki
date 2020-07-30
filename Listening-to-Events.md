@@ -17,7 +17,7 @@ And in listener.ini
 ```properties
 ; MySumListener is the class that has the listener in it, the part after the # is the method name
 ; the signatures are automatically matched.
-; the default event applicator takes 1 parameter `listeners`, so that's what we're using here
+; the default event apply manager takes 1 parameter `listeners`, so that's what we're using here
 [mymod:event]
 listeners=net.mymod.listeners.MySumListener::listen
 ```
