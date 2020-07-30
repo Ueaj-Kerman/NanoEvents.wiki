@@ -1,17 +1,17 @@
 # Creating an event
-NanoEvents is a statically registered event framework, so all events need to be declared early on, the way NanoEvents
-does this is by evt files. EVT files are mostly just property files with 1 level of brackets, they look like this. All white
-space is removed inside the brackets.
+NanoEvents is a statically registered event framework, so all events need to be declared early on.
 
-```properties
-mymod:myevent {
-   # the package where the mixins for your event lies, optional
-   classes = net.mymod.mixin.myevent.*
-   # the class in which the invoker lies
-   invoker = net.mymod.invokers.MyEventInvoker
-   # true by default, this states that if there are no listeners registered, the event can safely be ignored, disabling the mixins for the class
-   noOp = false
-}
+Ini is NanoEvents' configuration format of choice
+```ini
+[mymod:myevent]
+// this is the default event manager, it has 2 parameters
+applicator = net/devtech/nanoevents/api/event/EventApplicator$Default
+// mixinPath, the path to a mixin directory, this matches any classes inside that directory recursively
+// and so all of those mixins will only be enabled if there are listeners for that event
+// this is optional
+mixinPath = net.devtech.mymod.mixin.*
+// the class in which the invoker lies
+invoker = net.devtech.mymod.EventInvokers
 ```
 
 ```json5
@@ -22,8 +22,8 @@ mymod:myevent {
   }, // example
   "custom": {
     ...
-    "nano:evt": "events.evt", // this can be an array of strings as well
-    "nano:lst": "listener.properties" // so can this
+    "nano:evt": "events.ini", // this can be an array of strings as well
+    "nano:lst": "listener.ini" // so can this
     ...
   }
   ...
@@ -36,7 +36,7 @@ With nano events, you can specify which package you've put your event mixins in,
 a given event, NanoEvents won't apply the mixin, further reducing any potential overhead and performance costs. To use
 this feature, you must specify (net.devtech.nanoevents.plugin.NanoEventMixinPlugin) as your mixin plugin by setting the
 "plugin" field in your mixin config (your mixin json) to "net.devtech.nanoevents.plugin.NanoEventMixinPlugin"
-This isn't always desirable, so it's optional. You can also check if there is a listener for an event manually with NanoEventsAPI#isEnabled.
+This isn't always desirable, so it's optional. 
 
 ## invoker
 This is the class where the invoker for your event exists.
