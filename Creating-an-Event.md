@@ -5,7 +5,7 @@ Ini is NanoEvents' configuration format of choice
 ```ini
 [mymod:myevent]
 // this is the default event manager, it has 2 parameters
-applicator = net/devtech/nanoevents/api/event/EventApplicator$Default
+applier = net/devtech/nanoevents/api/event/EventApplyManager$Default
 // mixinPath, the path to a mixin directory, this matches any classes inside that directory recursively
 // and so all of those mixins will only be enabled if there are listeners for that event
 // this is optional
