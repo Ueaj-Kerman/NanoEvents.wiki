@@ -8,10 +8,12 @@ fabric.mod.json
 ```
 
 build.gradle
-```java
-// in dependencies
-compileOnly 'net.devtech:nanoevents-ap:1.0.0'
-annotationProcessor 'net.devtech:nanoevents-ap:1.0.0'
+```groovy
+dependencies {
+    // in dependencies
+    compileOnly 'net.devtech:nanoevents-ap:1.0.0'
+    annotationProcessor 'net.devtech:nanoevents-ap:1.0.0'
+}
 processResources {
     from(sourceSets.main.output.classesDirs.singleFile) {
         include "nanoevents/**"
