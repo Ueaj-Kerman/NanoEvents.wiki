@@ -1,5 +1,20 @@
 as of NanoEvents 3, NanoEvents now comes with it's own Annotation Processor! This automates all the file stuff making it significantly easier.
 
+fabric.mod.json
+```json
+"custom": {
+   "nano:uses_AP": true
+}
+```
+
+build.gradle
+```java
+// in dependencies
+compileOnly 'net.devtech:nanoevents-ap:1.0.0'
+annotationProcessor 'net.devtech:nanoevents-ap:1.0.0'
+```
+
+
 # Listeners (listening to events)
 The annotation processor also packs an annotation called `Listener` and is used to decorate a listener method
 ```java
