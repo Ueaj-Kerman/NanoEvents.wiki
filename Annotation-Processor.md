@@ -1,4 +1,4 @@
-as of NanoEvents 5.0, NanoEvents now comes with it's own Annotation Processor! This automates all the file stuff making it significantly easier.
+as of NanoEvents 3, NanoEvents now comes with it's own Annotation Processor! This automates all the file stuff making it significantly easier.
 
 # Listeners (listening to events)
 The annotation processor also packs an annotation called `Listener` and is used to decorate a listener method
